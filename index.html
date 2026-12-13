@@ -116,8 +116,9 @@
               <span class="stage-pill" id="heroBadgeCat">SUV • PRATA</span>
               <span class="stage-est" id="heroEstParcel">Parcelas a partir de R$ 2.860/mês*</span>
             </div>
-            <div class="stage-img-wrap">
+            <div class="stage-img-wrap" id="heroStageImgWrap" role="button" tabindex="0" aria-label="Ver galeria de 8 fotos e ficha completa">
               <img id="heroCarImg" src="assets/cars/corolla_cross_2025.webp" alt="Toyota Corolla Cross XRE 2025 Tidre Motors" />
+              <span class="stage-gallery-hint">📷 Ver 8 fotos e ficha completa</span>
             </div>
             <div class="stage-bottom-bar">
               <span>✓ Laudo e procedência verificada</span>
@@ -349,59 +350,113 @@
   </div>
 
   <!-- ============================================================
-       MODAL GARAGEM DIGITAL + SIMULADOR DE FINANCIAMENTO EM TEMPO REAL
+       MODAL GARAGEM DIGITAL: GALERIA 8 FOTOS + FICHA COMPLETA + SIMULADOR
        ============================================================ -->
   <div class="modal-backdrop is-hidden" id="carModal" role="dialog" aria-modal="true" aria-labelledby="modalCarTitle">
-    <div class="modal-sheet">
+    <div class="modal-sheet modal-sheet-gallery">
       <button type="button" class="modal-close" id="closeCarModal" aria-label="Fechar janela">✕</button>
 
       <div class="modal-grid">
+        <!-- Coluna Esquerda: Galeria Interativa (8 ângulos + miniaturas + zoom) -->
         <div class="modal-visual">
-          <span class="modal-cat-badge" id="modalCarBadge">SUV</span>
-          <img id="modalCarImg" src="" alt="" />
-          <div class="modal-specs-grid" id="modalSpecsGrid"></div>
+          <div class="gallery-stage">
+            <span class="modal-cat-badge" id="modalCarBadge">SUV</span>
+            <span class="gallery-counter" id="galleryCounter">1 / 8</span>
+            <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Foto anterior">‹</button>
+            <img id="modalCarImg" src="" alt="" />
+            <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Próxima foto">›</button>
+            <button type="button" class="gallery-zoom-btn" id="galleryZoomBtn" aria-label="Ampliar foto em tela cheia">⛶ Ampliar</button>
+          </div>
+          <div class="gallery-thumbs" id="galleryThumbs" role="listbox" aria-label="Miniaturas do veículo"></div>
         </div>
 
+        <!-- Coluna Direita: Abas (Detalhes & Opcionais | Simular Financiamento) -->
         <div class="modal-sim">
           <h3 id="modalCarTitle">Veículo</h3>
-          <div class="modal-price-big" id="modalCarPrice">R$ 0</div>
-
-          <div class="sim-box">
-            <div class="sim-header">
-              <span>SIMULADOR DE FINANCIAMENTO</span>
-              <strong id="simParcelBig">R$ 0 / mês</strong>
-            </div>
-
-            <div class="sim-control">
-              <div class="sim-row-lbl">
-                <span>Entrada (ou seu usado na troca)</span>
-                <strong id="simDownLabel">R$ 30.000 (20%)</strong>
-              </div>
-              <input type="range" id="simDownRange" min="10" max="70" step="5" value="25" />
-            </div>
-
-            <div class="sim-control">
-              <span class="sim-row-lbl">Prazo desejado</span>
-              <div class="term-pills" id="termPills">
-                <button type="button" class="term-pill" data-term="12">12x</button>
-                <button type="button" class="term-pill" data-term="24">24x</button>
-                <button type="button" class="term-pill" data-term="36">36x</button>
-                <button type="button" class="term-pill is-active" data-term="48">48x</button>
-                <button type="button" class="term-pill" data-term="60">60x</button>
-              </div>
-            </div>
-
-            <p class="sim-disclaimer">
-              *Valor estimado (taxa ref. 1,75% a.m.). Sujeito à análise de crédito bancária.
-            </p>
+          <div class="modal-price-row">
+            <div class="modal-price-big" id="modalCarPrice">R$ 0</div>
+            <span class="modal-price-est" id="modalPriceEst">Est. R$ 0/mês*</span>
           </div>
 
-          <a id="modalWhatsappBtn" class="btn-primary btn-full" href="#" target="_blank" rel="noopener noreferrer">
-            <span>Enviar esta simulação no WhatsApp →</span>
-          </a>
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="m-tab is-active" data-modal-tab="details" role="tab" aria-selected="true">Detalhes &amp; Opcionais</button>
+            <button type="button" class="m-tab" data-modal-tab="simulator" role="tab" aria-selected="false">Simular Financiamento</button>
+          </div>
+
+          <!-- Aba 1: Ficha Completa + Descrição + Opcionais -->
+          <div class="modal-tab-panel" id="tabDetails">
+            <div class="modal-specs-grid" id="modalSpecsGrid"></div>
+
+            <div class="detail-block">
+              <span class="detail-block-title">SOBRE ESTE VEÍCULO</span>
+              <p class="modal-description" id="modalCarDesc"></p>
+            </div>
+
+            <div class="detail-block" id="modalOptionsBlock">
+              <span class="detail-block-title">ACESSÓRIOS E OPCIONAIS</span>
+              <div class="options-chips" id="modalOptionsChips"></div>
+            </div>
+
+            <div class="detail-actions">
+              <a id="modalDirectWaBtn" class="btn-primary btn-full" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Falar sobre este veículo no WhatsApp →</span>
+              </a>
+              <button type="button" class="btn-secondary btn-full" id="switchToSimBtn">
+                Simular financiamento deste carro
+              </button>
+            </div>
+          </div>
+
+          <!-- Aba 2: Simulador de Financiamento -->
+          <div class="modal-tab-panel is-hidden" id="tabSimulator">
+            <div class="sim-box">
+              <div class="sim-header">
+                <span>SIMULADOR DE FINANCIAMENTO</span>
+                <strong id="simParcelBig">R$ 0 / mês</strong>
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-row-lbl">
+                  <span>Entrada (ou seu usado na troca)</span>
+                  <strong id="simDownLabel">R$ 30.000 (25%)</strong>
+                </div>
+                <input type="range" id="simDownRange" min="10" max="70" step="5" value="25" />
+              </div>
+
+              <div class="sim-control">
+                <span class="sim-row-lbl">Prazo desejado</span>
+                <div class="term-pills" id="termPills">
+                  <button type="button" class="term-pill" data-term="12">12x</button>
+                  <button type="button" class="term-pill" data-term="24">24x</button>
+                  <button type="button" class="term-pill" data-term="36">36x</button>
+                  <button type="button" class="term-pill is-active" data-term="48">48x</button>
+                  <button type="button" class="term-pill" data-term="60">60x</button>
+                </div>
+              </div>
+
+              <p class="sim-disclaimer">
+                *Valor estimado (taxa ref. 1,75% a.m.). Sujeito à análise de crédito bancária.
+              </p>
+            </div>
+
+            <a id="modalWhatsappBtn" class="btn-primary btn-full" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Enviar esta simulação no WhatsApp →</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Lightbox em Tela Cheia para Inspecionar Fotos (Frente, Lateral, Traseira, Interior) -->
+  <div class="lightbox-backdrop is-hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar tela cheia">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <span class="lightbox-caption" id="lightboxCaption">1 / 8</span>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">›</button>
   </div>
 
   <!-- ============================================================

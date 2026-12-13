@@ -1,22 +1,28 @@
 /* ==========================================================================
    TIDRE MOTORS — Showroom Digital Conceito (by Conspire)
-   1. Estoque real da Tidre Motors (12 veículos verificados)
+   1. Estoque real da Tidre Motors (12 veículos + 96 fotos reais multi-ângulo)
    2. Hero Showroom Interativo com parallax + sombra 1/4
    3. Filtros em tempo real (busca, categoria, câmbio, orçamento máximo, ordenação)
-   4. Simulador de financiamento (Tabela Price) com envio direto pro WhatsApp
-   5. Comparador lado a lado de até 2 veículos
-   6. Avaliação expressa de carro usado na troca -> WhatsApp
-   7. Rodapé TIDRE MOTORS com ciano metálico escorrendo no scroll
+   4. Modal completo com Galeria 8 fotos + Lightbox tela cheia + Ficha & Opcionais
+      + Simulador de financiamento (Tabela Price) com WhatsApp pré-preenchido
+   5. Comparador lado a lado de até 2 veículos + Avaliação de usado na troca
+   6. Rodapé TIDRE MOTORS com ciano metálico escorrendo no scroll
    ========================================================================== */
 
 (() => {
   const TIDRE_WHATSAPP = "5541999925301";
-  const MONTHLY_RATE = 0.0175; // 1,75% a.m. referência estimada
+  const MONTHLY_RATE = 0.0175;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
+  function makeGallery(id, count = 8) {
+    const arr = [`assets/cars/${id}.webp`];
+    for (let i = 1; i < count; i++) arr.push(`assets/cars/${id}_${i}.webp`);
+    return arr;
+  }
+
   /* ------------------------------------------------------------------------
-     ESTOQUE REAL — TIDRE MOTORS (SÃO JOSÉ DOS PINHAIS / CURITIBA - PR)
+     ESTOQUE REAL — TIDRE MOTORS (12 VEÍCULOS + 8 FOTOS + FICHA & OPCIONAIS)
      ------------------------------------------------------------------------ */
   const VEHICLES = [
     {
@@ -29,9 +35,19 @@
       gear: "Automático",
       fuel: "Flex",
       color: "Prata",
+      doors: 4,
+      plate: "S******",
       category: "SUV",
       image: "assets/cars/corolla_cross_2025.webp",
-      tagline: "SUV seminovo 2025, confiabilidade Toyota, câmbio automático e procedência revisada.",
+      gallery: makeGallery("corolla_cross_2025", 8),
+      tagline: "SUV seminovo 2025 com Toyota Safety Sense (ACC + frenagem autônoma), 42.000 km e procedência revisada.",
+      description:
+        "Toyota Corolla Cross XRE 2.0 CVT 2025 com apenas 42.000 km rodados. Versão com pacote de segurança Toyota Safety Sense: controle de frenagem autônoma de emergência, piloto automático adaptativo (ACC) e alerta de permanência em faixa. Pegamos seu veículo na troca.",
+      options: [
+        "Câmbio CVT", "Toyota Safety Sense", "ACC (Piloto Adaptativo)", "Bancos de Couro",
+        "Direção Elétrica", "Sensor de Estacionamento", "Rodas de Liga Leve", "Retrovisor Elétrico",
+        "Ar Condicionado", "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Alarme"
+      ],
       featured: true,
     },
     {
@@ -44,9 +60,19 @@
       gear: "Automático",
       fuel: "Flex",
       color: "Branco",
+      doors: 4,
+      plate: "T******",
       category: "SUV",
       image: "assets/cars/tcross_2024.webp",
-      tagline: "Apenas 15.200 km rodados! Versão topo Highline 250 TSI turbo com acabamento premium.",
+      gallery: makeGallery("tcross_2024", 8),
+      tagline: "Único dono, apenas 15.200 km, na garantia de fábrica com revisão gratuita na concessionária!",
+      description:
+        "VW T-Cross Highline 250 TSI único dono com apenas 15.200 km rodados, na garantia de fábrica com mais uma revisão gratuita na concessionária. Carro impecável sem detalhes, cheirando a novo, sem retoques de pintura, acompanha manual e chave reserva.",
+      options: [
+        "Único Dono", "Garantia de Fábrica", "Motor 250 TSI Turbo", "Bancos de Couro",
+        "Direção Elétrica", "Sensor de Estacionamento", "Rodas de Liga Leve", "Retrovisor Elétrico",
+        "Ar Condicionado", "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Alarme"
+      ],
       featured: true,
     },
     {
@@ -59,9 +85,19 @@
       gear: "Automático",
       fuel: "Flex",
       color: "Preto",
+      doors: 4,
+      plate: "B******",
       category: "SUV",
       image: "assets/cars/taos_2023.webp",
-      tagline: "SUV médio espaçoso com motor 1.4 TSI turbo, conforto de estrada e visual imponente.",
+      gallery: makeGallery("taos_2023", 8),
+      tagline: "Painel digital, chave presencial, bancos em couro e ar digital dual zone — sem leilão ou sinistro.",
+      description:
+        "VW Taos Comfortline 250 TSI automático. Versão completa com bancos em couro, chave presencial, painel digital, central multimídia com espelhamento e ar-condicionado digital dual zone. Sem leilão ou sinistro, veículo de procedência.",
+      options: [
+        "Painel Digital", "Chave Presencial", "Ar Dual Zone", "Multimídia c/ Espelhamento",
+        "Bancos de Couro", "Direção Elétrica", "Sensor de Estacionamento", "Rodas de Liga Leve",
+        "Retrovisor Elétrico", "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Alarme"
+      ],
       featured: true,
     },
     {
@@ -74,9 +110,19 @@
       gear: "Automático",
       fuel: "Flex",
       color: "Cinza",
+      doors: 4,
+      plate: "S******",
       category: "SUV",
       image: "assets/cars/kicks_2023.webp",
-      tagline: "Econômico, ágil na cidade e excelente revenda — SUV completo abaixo de R$ 100 mil.",
+      gallery: makeGallery("kicks_2023", 8),
+      tagline: "2º dono com todas as revisões na concessionária, 43.000 km, manual e chave reserva.",
+      description:
+        "Nissan Kicks 1.6 Advance CVT ano 2023 com apenas 43.000 km rodados, 2º dono, todas as revisões feitas na concessionária. Possui manual do proprietário e chave reserva.",
+      options: [
+        "Câmbio CVT", "Revisões em Concessionária", "Manual e Chave Reserva", "Bancos de Couro",
+        "Direção Elétrica", "Sensor de Estacionamento", "Rodas de Liga Leve", "Retrovisor Elétrico",
+        "Ar Condicionado", "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Alarme"
+      ],
       featured: false,
     },
     {
@@ -89,9 +135,19 @@
       gear: "Automático",
       fuel: "Flex",
       color: "Preto",
+      doors: 4,
+      plate: "B******",
       category: "Sedan",
       image: "assets/cars/civic_2017.webp",
-      tagline: "Visual esportivo preto, mecânica Honda 2.0 confiável e dirigibilidade referência na categoria.",
+      gallery: makeGallery("civic_2017", 8),
+      tagline: "Honda Civic Sport 2.0 CVT íntegro, muito bem cuidado e sem nenhum histórico negativo.",
+      description:
+        "Honda Civic Sport 2017 automático CVT 2.0. Veículo extremamente íntegro, muito bem cuidado, sem nenhum tipo de histórico negativo. Visual esportivo preto e mecânica Honda referência em durabilidade.",
+      options: [
+        "Câmbio CVT", "Versão Sport 2.0", "Direção Elétrica", "Sensor de Estacionamento",
+        "Rodas de Liga Leve", "Retrovisor Elétrico", "Ar Condicionado", "Ar Quente",
+        "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Desembaçador Traseiro", "Alarme"
+      ],
       featured: true,
     },
     {
@@ -104,9 +160,19 @@
       gear: "Automático",
       fuel: "Gasolina",
       color: "Prata",
+      doors: 4,
+      plate: "B******",
       category: "SUV",
       image: "assets/cars/xc60_2016.webp",
-      tagline: "Luxo sueco de 245 cv, segurança referência mundial e conforto de SUV premium por preço de compacto.",
+      gallery: makeGallery("xc60_2016", 8),
+      tagline: "SUV sueco 2.0 Turbo de 245 cv com bancos em couro e segurança referência mundial.",
+      description:
+        "Volvo XC60 T-5 Kinetic 2.0 Turbo de 245 cv automático. Combina luxo, acabamento premium em couro e altíssimo padrão de segurança Volvo com ótimo custo-benefício.",
+      options: [
+        "Motor 2.0 Turbo 245cv", "Bancos de Couro", "Direção Elétrica", "Sensor de Estacionamento",
+        "Rodas de Liga Leve", "Retrovisor Elétrico", "Ar Condicionado", "Ar Quente",
+        "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Limpador Traseiro", "Alarme"
+      ],
       featured: false,
     },
     {
@@ -119,9 +185,19 @@
       gear: "Manual",
       fuel: "Flex",
       color: "Branco",
+      doors: 4,
+      plate: "Q******",
       category: "Hatch",
       image: "assets/cars/mobi_2025.webp",
-      tagline: "Modelo 2025 super econômico para o dia a dia, manutenção acessível e pronto para rodar.",
+      gallery: makeGallery("mobi_2025", 8),
+      tagline: "Modelo 2025 periciado e 100% aprovado sem restrições — super econômico para o dia a dia.",
+      description:
+        "Fiat Mobi Like 1.0 Fire Flex 2025. Veículo periciado e aprovado 100% sem restrições, super econômico e ágil para o trânsito urbano. Venha conferir pessoalmente!",
+      options: [
+        "Periciado 100%", "Direção Elétrica", "Ar Condicionado", "Ar Quente",
+        "Vidros Elétricos", "Trava Elétrica", "Air Bag", "ABS",
+        "Limpador Traseiro", "Desembaçador Traseiro", "4 Portas"
+      ],
       featured: false,
     },
     {
@@ -134,24 +210,44 @@
       gear: "Manual",
       fuel: "Flex",
       color: "Branco",
+      doors: 4,
+      plate: "B******",
       category: "Hatch",
       image: "assets/cars/ka_2020.webp",
-      tagline: "Compacto completo com excelente consumo urbano e apenas 69.600 km rodados.",
+      gallery: makeGallery("ka_2020", 8),
+      tagline: "Impecável, periciado e aprovado, baixa quilometragem (69.600 km) e todo original!",
+      description:
+        "Ford Ka 1.0 SE Plus 2020 impecável, periciado e aprovado, sem restrições, baixa quilometragem (69.600 km) e todo original. Excelente consumo e manutenção acessível.",
+      options: [
+        "Periciado e Aprovado", "Direção Elétrica", "Ar Condicionado", "Ar Quente",
+        "Vidros Elétricos", "Trava Elétrica", "Air Bag", "ABS",
+        "Limpador Traseiro", "Desembaçador Traseiro", "Alarme"
+      ],
       featured: false,
     },
     {
       id: "cruze_2013",
       shortName: "CRUZE",
-      title: "Chevrolet Cruze HB Sport6 LT 1.8 16V Aut.",
+      title: "Chevrolet Cruze LT 1.8 16V Flex Aut.",
       year: 2013,
       price: 52900,
       km: 176000,
       gear: "Automático",
       fuel: "Flex",
       color: "Branco",
+      doors: 4,
+      plate: "F******",
       category: "Hatch",
       image: "assets/cars/cruze_2013.webp",
-      tagline: "Hatch médio automático completo com excelente estabilidade e custo-benefício.",
+      gallery: makeGallery("cruze_2013", 8),
+      tagline: "Revisado recentemente com óleo de câmbio trocado, pneus novos, bancos em couro e quitado.",
+      description:
+        "Chevrolet Cruze LT automático 2013 muito bem cuidado, revisado recentemente, óleo de câmbio já trocado, pneus novos e documento quitado. Conforto de médio automático completo.",
+      options: [
+        "Óleo de Câmbio Trocado", "Pneus Novos", "Bancos de Couro", "Sensor de Estacionamento",
+        "Rodas de Liga Leve", "Retrovisor Elétrico", "Direção Hidráulica", "Ar Condicionado",
+        "Air Bag", "ABS", "Vidros Elétricos", "Trava Elétrica", "Alarme"
+      ],
       featured: false,
     },
     {
@@ -164,9 +260,19 @@
       gear: "Manual",
       fuel: "Flex",
       color: "Preto",
+      doors: 2,
+      plate: "A******",
       category: "Picape",
       image: "assets/cars/saveiro_2016.webp",
-      tagline: "Picape robusta para trabalho ou lazer, motor 1.6 consagrado e caçamba pronta.",
+      gallery: makeGallery("saveiro_2016", 8),
+      tagline: "Completa com ar, direção, vidros/travas/retrovisores elétricos, pneus novos e sem leilão.",
+      description:
+        "VW Saveiro Trendline 1.6 ano 2016 completa: direção hidráulica, ar-condicionado, vidros e travas elétricas, retrovisor elétrico, manual e chave reserva, pneus novos, sem leilão ou sinistro. Utilitário muito conservado.",
+      options: [
+        "Sem Leilão/Sinistro", "Pneus Novos", "Manual e Chave Reserva", "Ar Condicionado",
+        "Direção Hidráulica", "Vidros Elétricos", "Trava Elétrica", "Retrovisor Elétrico",
+        "Air Bag", "ABS", "Ar Quente"
+      ],
       featured: false,
     },
     {
@@ -179,9 +285,15 @@
       gear: "Manual",
       fuel: "Flex",
       color: "Preto",
+      doors: 4,
+      plate: "J******",
       category: "Sedan",
       image: "assets/cars/siena_2009.webp",
-      tagline: "Sedan econômico com porta-malas amplo e baixa quilometragem para o ano (85.000 km).",
+      gallery: makeGallery("siena_2009", 8),
+      tagline: "Completo, apenas 85.000 km para o ano, periciado e aprovado 100%.",
+      description:
+        "Fiat Siena Fire Flex 1.0 2009 completo, com apenas 85.000 km rodados, periciado e aprovado 100%. Ótimo porta-malas e excelente economia.",
+      options: ["Periciado 100%", "4 Portas", "Porta-malas Amplo", "Flex"],
       featured: false,
     },
     {
@@ -194,9 +306,15 @@
       gear: "Manual",
       fuel: "Flex",
       color: "Preto",
+      doors: 0,
+      plate: "Q******",
       category: "Moto",
       image: "assets/cars/cg160_2017.webp",
-      tagline: "Edição comemorativa 40 anos super conservada — economia máxima no dia a dia.",
+      gallery: makeGallery("cg160_2017", 8),
+      tagline: "Partida elétrica, rodas de liga leve e freio a disco dianteiro com sistema CBS.",
+      description:
+        "Honda CG Titan 160 EX Edição Especial 40 Anos 2017 com partida elétrica, rodas de liga leve e freio a disco dianteiro com CBS. Muito conservada e econômica.",
+      options: ["Edição Especial 40 Anos", "Partida Elétrica", "Rodas de Liga Leve", "Freio a Disco CBS", "FlexOne"],
       featured: false,
     },
   ];
@@ -210,7 +328,6 @@
 
   const kmFmt = (k) => `${k.toLocaleString("pt-BR")} km`;
 
-  // Cálculo Tabela Price (parcela mensal estimada)
   function calcInstallment(price, downPct = 25, months = 48) {
     const down = Math.round((price * downPct) / 100);
     const financed = Math.max(0, price - down);
@@ -260,6 +377,7 @@
   const heroBadgeCat = document.getElementById("heroBadgeCat");
   const heroEstParcel = document.getElementById("heroEstParcel");
   const heroCarImg = document.getElementById("heroCarImg");
+  const heroStageImgWrap = document.getElementById("heroStageImgWrap");
   const heroSimulateBtn = document.getElementById("heroSimulateBtn");
   const heroStageCard = document.getElementById("heroStageCard");
   const heroStageShadow = document.getElementById("heroStageShadow");
@@ -299,10 +417,19 @@
   document.querySelectorAll("#heroSelectorPills .sel-pill").forEach((btn) => {
     btn.addEventListener("click", () => selectHeroCar(btn.dataset.heroId));
   });
-  heroSimulateBtn.addEventListener("click", () => openCarModal(activeHeroCar.id));
+  // Clicar no botão do Hero abre direto na aba Simulador; clicar na foto abre em Detalhes & 8 fotos!
+  heroSimulateBtn.addEventListener("click", () => openCarModal(activeHeroCar.id, "simulator"));
+  if (heroStageImgWrap) {
+    heroStageImgWrap.addEventListener("click", () => openCarModal(activeHeroCar.id, "details"));
+    heroStageImgWrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCarModal(activeHeroCar.id, "details");
+      }
+    });
+  }
   selectHeroCar(VEHICLES[0].id);
 
-  // Parallax suave no palco do Hero com sombra andando a 1/4
   if (!prefersReduced && !isTouch && heroStageCard && heroStageShadow) {
     let tmx = 0, tmy = 0, cmx = 0, cmy = 0;
     window.addEventListener(
@@ -326,7 +453,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. FILTROS EM TEMPO REAL + RENDERIZAÇÃO DA GRADE + COMPARADOR
+     3. FILTROS EM TEMPO REAL + GRADE DE VEÍCULOS
      ------------------------------------------------------------------------ */
   const state = {
     search: "",
@@ -352,7 +479,7 @@
       if (state.gear !== "Todos" && v.gear !== state.gear) return false;
       if (v.price > state.maxPrice) return false;
       if (q) {
-        const hay = `${v.title} ${v.year} ${v.color} ${v.category} ${v.gear} ${v.fuel}`.toLowerCase();
+        const hay = `${v.title} ${v.year} ${v.color} ${v.category} ${v.gear} ${v.fuel} ${v.description}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -383,15 +510,16 @@
         const isCmp = state.compareIds.includes(car.id);
         return `
           <article class="car-card">
-            <div class="car-media" data-open-modal="${car.id}">
+            <div class="car-media" data-open-details="${car.id}">
               <img src="${car.image}" alt="${car.title} ${car.year}" loading="lazy" />
               <div class="car-badges">
                 <span class="c-badge">${car.category.toUpperCase()}</span>
                 <span class="c-badge c-badge-year">${car.year}</span>
               </div>
+              <span class="car-photo-count">📷 ${car.gallery.length} fotos</span>
             </div>
             <div class="car-body">
-              <h3 class="car-title">${car.title}</h3>
+              <h3 class="car-title" data-open-details="${car.id}">${car.title}</h3>
               <div class="car-specs">
                 <span>${kmFmt(car.km)}</span>
                 <span>${car.gear}</span>
@@ -403,8 +531,8 @@
                 <span class="car-parcel-est">~${brl(est.pmt)}/mês*</span>
               </div>
               <div class="car-actions">
-                <button type="button" class="btn-card-sim" data-open-modal="${car.id}">
-                  Simular &amp; Negociar →
+                <button type="button" class="btn-card-sim" data-open-details="${car.id}">
+                  Ver fotos &amp; detalhes →
                 </button>
                 <button type="button" class="btn-card-cmp ${isCmp ? "is-selected" : ""}" data-toggle-compare="${car.id}" title="Comparar lado a lado">
                   ${isCmp ? "✓ Comp." : "⇄ Comp."}
@@ -465,9 +593,9 @@
   });
 
   carsGrid.addEventListener("click", (e) => {
-    const openBtn = e.target.closest("[data-open-modal]");
-    if (openBtn) {
-      openCarModal(openBtn.dataset.openModal);
+    const detBtn = e.target.closest("[data-open-details]");
+    if (detBtn) {
+      openCarModal(detBtn.dataset.openDetails, "details");
       return;
     }
     const cmpBtn = e.target.closest("[data-toggle-compare]");
@@ -477,21 +605,100 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. MODAL GARAGEM DIGITAL + SIMULADOR DE FINANCIAMENTO
+     4. MODAL GARAGEM DIGITAL: GALERIA 8 FOTOS + LIGHTBOX + DETALHES + SIMULADOR
      ------------------------------------------------------------------------ */
   const carModal = document.getElementById("carModal");
   const modalCarImg = document.getElementById("modalCarImg");
   const modalCarBadge = document.getElementById("modalCarBadge");
+  const galleryCounter = document.getElementById("galleryCounter");
+  const galleryThumbs = document.getElementById("galleryThumbs");
+  const galleryPrev = document.getElementById("galleryPrev");
+  const galleryNext = document.getElementById("galleryNext");
+  const galleryZoomBtn = document.getElementById("galleryZoomBtn");
+
   const modalCarTitle = document.getElementById("modalCarTitle");
   const modalCarPrice = document.getElementById("modalCarPrice");
+  const modalPriceEst = document.getElementById("modalPriceEst");
   const modalSpecsGrid = document.getElementById("modalSpecsGrid");
+  const modalCarDesc = document.getElementById("modalCarDesc");
+  const modalOptionsBlock = document.getElementById("modalOptionsBlock");
+  const modalOptionsChips = document.getElementById("modalOptionsChips");
+  const modalDirectWaBtn = document.getElementById("modalDirectWaBtn");
+  const switchToSimBtn = document.getElementById("switchToSimBtn");
+
+  const tabDetails = document.getElementById("tabDetails");
+  const tabSimulator = document.getElementById("tabSimulator");
+  const modalTabBtns = document.querySelectorAll("[data-modal-tab]");
+
   const simDownRange = document.getElementById("simDownRange");
   const simDownLabel = document.getElementById("simDownLabel");
   const simParcelBig = document.getElementById("simParcelBig");
   const modalWhatsappBtn = document.getElementById("modalWhatsappBtn");
 
+  // Lightbox Tela Cheia
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
   let modalCar = null;
+  let galleryIdx = 0;
   let simTerm = 48;
+
+  function setModalTab(tabName) {
+    modalTabBtns.forEach((b) => {
+      const act = b.dataset.modalTab === tabName;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", act ? "true" : "false");
+    });
+    tabDetails.classList.toggle("is-hidden", tabName !== "details");
+    tabSimulator.classList.toggle("is-hidden", tabName !== "simulator");
+  }
+
+  modalTabBtns.forEach((b) => b.addEventListener("click", () => setModalTab(b.dataset.modalTab)));
+  switchToSimBtn.addEventListener("click", () => setModalTab("simulator"));
+
+  function showGalleryPhoto(idx) {
+    if (!modalCar) return;
+    const total = modalCar.gallery.length;
+    galleryIdx = (idx + total) % total;
+    const src = modalCar.gallery[galleryIdx];
+
+    modalCarImg.src = src;
+    modalCarImg.alt = `${modalCar.title} — Foto ${galleryIdx + 1} de ${total}`;
+    galleryCounter.textContent = `${galleryIdx + 1} / ${total}`;
+
+    galleryThumbs.querySelectorAll(".g-thumb").forEach((t, i) => {
+      t.classList.toggle("is-active", i === galleryIdx);
+    });
+
+    if (!lightbox.classList.contains("is-hidden")) {
+      lightboxImg.src = src;
+      lightboxImg.alt = modalCarImg.alt;
+      lightboxCaption.textContent = `${modalCar.title} • Foto ${galleryIdx + 1} / ${total}`;
+    }
+  }
+
+  galleryPrev.addEventListener("click", () => showGalleryPhoto(galleryIdx - 1));
+  galleryNext.addEventListener("click", () => showGalleryPhoto(galleryIdx + 1));
+
+  function openLightbox() {
+    if (!modalCar) return;
+    lightbox.classList.remove("is-hidden");
+    showGalleryPhoto(galleryIdx);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.add("is-hidden");
+  }
+
+  galleryZoomBtn.addEventListener("click", openLightbox);
+  modalCarImg.addEventListener("click", openLightbox);
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => showGalleryPhoto(galleryIdx - 1));
+  document.getElementById("lightboxNext").addEventListener("click", () => showGalleryPhoto(galleryIdx + 1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
 
   function updateSimulation() {
     if (!modalCar) return;
@@ -504,24 +711,54 @@
     modalWhatsappBtn.href = waUrl(msg);
   }
 
-  function openCarModal(id) {
+  function openCarModal(id, initialTab = "details") {
     const car = VEHICLES.find((v) => v.id === id);
     if (!car) return;
     modalCar = car;
-    modalCarImg.src = car.image;
-    modalCarImg.alt = car.title;
+    galleryIdx = 0;
+
     modalCarBadge.textContent = `${car.category.toUpperCase()} • ${car.year}`;
     modalCarTitle.textContent = car.title;
     modalCarPrice.textContent = brl(car.price);
+    const est48 = calcInstallment(car.price, 30, 48);
+    modalPriceEst.textContent = `Est. ${brl(est48.pmt)}/mês*`;
 
+    // Render 8 miniaturas da galeria real
+    galleryThumbs.innerHTML = car.gallery
+      .map(
+        (src, idx) => `
+        <button type="button" class="g-thumb ${idx === 0 ? "is-active" : ""}" data-thumb-idx="${idx}" aria-label="Ver foto ${idx + 1}">
+          <img src="${src}" alt="" loading="lazy" />
+        </button>
+      `
+      )
+      .join("");
+    showGalleryPhoto(0);
+
+    // Ficha técnica completa
+    const doorsSpec = car.doors > 0 ? `<div class="m-spec"><small>PORTAS</small><strong>${car.doors} portas</strong></div>` : `<div class="m-spec"><small>PLACA</small><strong>${car.plate || "Mercosul"}</strong></div>`;
     modalSpecsGrid.innerHTML = `
       <div class="m-spec"><small>ANO</small><strong>${car.year}</strong></div>
       <div class="m-spec"><small>KM</small><strong>${kmFmt(car.km)}</strong></div>
       <div class="m-spec"><small>CÂMBIO</small><strong>${car.gear}</strong></div>
       <div class="m-spec"><small>COMBUSTÍVEL</small><strong>${car.fuel}</strong></div>
       <div class="m-spec"><small>COR</small><strong>${car.color}</strong></div>
-      <div class="m-spec"><small>CATEGORIA</small><strong>${car.category}</strong></div>
+      ${doorsSpec}
     `;
+
+    modalCarDesc.textContent = car.description || car.tagline;
+
+    if (car.options && car.options.length > 0) {
+      modalOptionsBlock.classList.remove("is-hidden");
+      modalOptionsChips.innerHTML = car.options
+        .map((opt) => `<span class="opt-chip"><i>✓</i>${opt}</span>`)
+        .join("");
+    } else {
+      modalOptionsBlock.classList.add("is-hidden");
+    }
+
+    const directMsg = `Olá Tidre Motors! Vi todas as fotos e detalhes do ${car.title} (${car.year} • ${kmFmt(car.km)} • ${brl(car.price)}) no site e gostaria de mais informações / agendar visita!`;
+    modalDirectWaBtn.href = waUrl(directMsg);
 
     simDownRange.value = "25";
     simTerm = 48;
@@ -529,12 +766,19 @@
       b.classList.toggle("is-active", parseInt(b.dataset.term, 10) === simTerm);
     });
     updateSimulation();
+    setModalTab(initialTab);
 
     carModal.classList.remove("is-hidden");
     document.body.style.overflow = "hidden";
   }
 
+  galleryThumbs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-thumb-idx]");
+    if (btn) showGalleryPhoto(parseInt(btn.dataset.thumbIdx, 10));
+  });
+
   function closeModals() {
+    closeLightbox();
     carModal.classList.add("is-hidden");
     compareModal.classList.add("is-hidden");
     document.body.style.overflow = "";
@@ -639,8 +883,15 @@
     if (e.target === compareModal) closeModals();
   });
 
+  // Navegação por teclado na Galeria e Lightbox
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModals();
+    if (e.key === "Escape") {
+      if (!lightbox.classList.contains("is-hidden")) closeLightbox();
+      else closeModals();
+    } else if (!carModal.classList.contains("is-hidden")) {
+      if (e.key === "ArrowRight") showGalleryPhoto(galleryIdx + 1);
+      else if (e.key === "ArrowLeft") showGalleryPhoto(galleryIdx - 1);
+    }
   });
 
   /* ------------------------------------------------------------------------
