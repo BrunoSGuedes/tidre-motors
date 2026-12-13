@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidre Motors — Seminovos Selecionados em São José dos Pinhais &amp; Curitiba</title>
+  <meta name="description" content="Showroom digital Tidre Motors: SUVs, sedans, hatches, picapes e motos revisados em São José dos Pinhais / Curitiba. Simule financiamento e avalie seu usado na troca." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navbar Fixa -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="brand-lockup" aria-label="Tidre Motors">
+      <img src="assets/tidre_logo.webp" alt="Logo Tidre Motors" class="brand-logo" />
+      <span class="brand-text">
+        <strong>TIDRE MOTORS</strong>
+        <small>SEMINOVOS • SÃO JOSÉ DOS PINHAIS</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#estoque">Estoque</a>
+      <a href="#troca">Avalie seu Usado</a>
+      <a href="#diferenciais">Por que a Tidre</a>
+      <a href="#contato">Localização</a>
+    </nav>
+
+    <a
+      class="nav-cta"
+      href="https://wa.me/5541999925301?text=Ol%C3%A1%20Tidre%20Motors!%20Vi%20o%20showroom%20digital%20e%20gostaria%20de%20falar%20com%20um%20consultor%20sobre%20os%20ve%C3%ADculos%20em%20estoque."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>WhatsApp da Loja</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         SEÇÃO 1: HERO SHOWROOM AUTOMOTIVO COM TELEMETRIA & PARALLAX
+         ============================================================ -->
+    <section class="hero" id="hero" aria-label="Destaque do Showroom Tidre Motors">
+      <div class="showroom-beam" aria-hidden="true"></div>
+      <div class="showroom-grid" aria-hidden="true"></div>
+
+      <!-- Palavra gigante editorial ao fundo -->
+      <div class="hero-backdrop-word" aria-hidden="true">
+        <span id="heroBigWord">COROLLA</span>
+      </div>
+
+      <div class="hero-inner">
+        <!-- Coluna Esquerda: Headline + Telemetria + Ações -->
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            <span>ESTOQUE SELECIONADO • CURITIBA &amp; REGIÃO</span>
+          </div>
+
+          <h1 id="heroCarName">Toyota Corolla Cross XRE 2.0</h1>
+          <p class="hero-sub" id="heroCarTagline">
+            SUV seminovo revisado, câmbio automático, procedência garantida e simulação de financiamento em segundos.
+          </p>
+
+          <!-- Barra de Telemetria em Tempo Real -->
+          <div class="telemetry-grid">
+            <div class="tel-item">
+              <small>ANO</small>
+              <strong id="heroYear">2025</strong>
+            </div>
+            <div class="tel-item">
+              <small>KM</small>
+              <strong id="heroKm">42.000 km</strong>
+            </div>
+            <div class="tel-item">
+              <small>CÂMBIO</small>
+              <strong id="heroGear">Automático</strong>
+            </div>
+            <div class="tel-item tel-price">
+              <small>VALOR À VISTA</small>
+              <strong id="heroPrice">R$ 154.900</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="heroSimulateBtn">
+              <span>Simular financiamento deste carro</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#estoque" class="btn-secondary">
+              Ver todos os 12 veículos
+            </a>
+          </div>
+
+          <!-- Seletor dos 4 Flagships no Hero -->
+          <div class="hero-selector">
+            <span class="selector-label">Destaques do pátio:</span>
+            <div class="selector-pills" id="heroSelectorPills" role="tablist">
+              <button class="sel-pill is-active" data-hero-id="corolla_cross_2025" role="tab" aria-selected="true">Corolla Cross 25</button>
+              <button class="sel-pill" data-hero-id="tcross_2024" role="tab" aria-selected="false">T-Cross TSI 24</button>
+              <button class="sel-pill" data-hero-id="taos_2023" role="tab" aria-selected="false">VW Taos 23</button>
+              <button class="sel-pill" data-hero-id="civic_2017" role="tab" aria-selected="false">Civic Sport</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Palco do Veículo com Parallax e Sombra 1/4 -->
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-shadow" id="heroStageShadow" aria-hidden="true"></div>
+          <div class="stage-frame" id="heroStageCard">
+            <div class="stage-top-bar">
+              <span class="stage-pill" id="heroBadgeCat">SUV • PRATA</span>
+              <span class="stage-est" id="heroEstParcel">Parcelas a partir de R$ 2.860/mês*</span>
+            </div>
+            <div class="stage-img-wrap">
+              <img id="heroCarImg" src="assets/cars/corolla_cross_2025.webp" alt="Toyota Corolla Cross XRE 2025 Tidre Motors" />
+            </div>
+            <div class="stage-bottom-bar">
+              <span>✓ Laudo e procedência verificada</span>
+              <span>✓ Aceita seu usado na troca</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 2: ESTOQUE INTELIGENTE COM FILTROS AO VIVO + COMPARADOR
+         ============================================================ -->
+    <section class="inventory-section" id="estoque" aria-label="Estoque Tidre Motors">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SHOWROOM DIGITAL INTERATIVO</span>
+          <h2>Explore o estoque em <em>tempo real</em></h2>
+          <p>Filtre por categoria, câmbio ou orçamento máximo — ou marque 2 carros para comparar lado a lado antes de chamar no WhatsApp.</p>
+        </div>
+
+        <!-- Painel de Filtros Inteligentes -->
+        <div class="filter-panel">
+          <div class="filter-row-top">
+            <div class="search-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Buscar modelo, marca, ano ou cor (ex: Civic, TSI, Branco)..." aria-label="Buscar veículo" />
+            </div>
+
+            <div class="budget-control">
+              <div class="budget-header">
+                <span>Orçamento máximo</span>
+                <strong id="budgetLabel">Até R$ 160.000</strong>
+              </div>
+              <input type="range" id="budgetRange" min="20000" max="160000" step="5000" value="160000" aria-label="Orçamento máximo" />
+            </div>
+
+            <div class="sort-box">
+              <label for="sortSelect" class="sr-only">Ordenar veículos</label>
+              <select id="sortSelect">
+                <option value="featured">Ordenar: Destaques</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="price-desc">Maior preço</option>
+                <option value="year-desc">Mais novos</option>
+                <option value="km-asc">Menor quilometragem</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row-bottom">
+            <div class="cat-pills" id="catPills" role="group" aria-label="Filtrar por categoria">
+              <button class="f-pill is-active" data-cat="Todos">Todos</button>
+              <button class="f-pill" data-cat="SUV">SUVs</button>
+              <button class="f-pill" data-cat="Sedan">Sedans</button>
+              <button class="f-pill" data-cat="Hatch">Hatches</button>
+              <button class="f-pill" data-cat="Picape">Picapes</button>
+              <button class="f-pill" data-cat="Moto">Motos</button>
+            </div>
+
+            <div class="gear-pills" id="gearPills" role="group" aria-label="Filtrar por câmbio">
+              <button class="f-pill is-active" data-gear="Todos">Todos câmbios</button>
+              <button class="f-pill" data-gear="Automático">Automático</button>
+              <button class="f-pill" data-gear="Manual">Manual</button>
+            </div>
+
+            <span class="result-count" id="resultCount">12 veículos encontrados</span>
+          </div>
+        </div>
+
+        <!-- Grade de Veículos (renderizada dinamicamente em app.js) -->
+        <div class="cars-grid" id="carsGrid"></div>
+
+        <div class="empty-state is-hidden" id="emptyState">
+          <p>Nenhum veículo encontrado com essa combinação de filtros.</p>
+          <button type="button" class="btn-secondary" id="resetFiltersBtn">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 3: AVALIE SEU USADO NA TROCA (EXPRESSO -> WHATSAPP)
+         ============================================================ -->
+    <section class="tradein-section" id="troca" aria-label="Avalie seu usado na troca">
+      <div class="container tradein-grid">
+        <div class="tradein-copy">
+          <span class="section-kicker">TROCA COM TROCO • AVALIAÇÃO RÁPIDA</span>
+          <h2>Use o seu carro atual como <em>entrada</em> hoje mesmo.</h2>
+          <p>
+            Quer sair de carro mais novo sem dor de cabeça para vender particular? Envie os dados básicos do seu veículo e nossa equipe em São José dos Pinhais faz uma pré-avaliação justa direto pelo WhatsApp.
+          </p>
+
+          <div class="perks-grid" id="diferenciais">
+            <div class="perk-box">
+              <strong>Financiamento</strong>
+              <span>Aprovação rápida com os principais bancos em até 60x</span>
+            </div>
+            <div class="perk-box">
+              <strong>Procedência</strong>
+              <span>Veículos selecionados, higienizados e revisados</span>
+            </div>
+            <div class="perk-box">
+              <strong>Sem burocracia</strong>
+              <span>Troca com troco e transferência agilizada</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tradein-card">
+          <span class="tradein-tag">PRÉ-AVALIAÇÃO EM 30 SEGUNDOS</span>
+          <h3>Qual carro você quer dar na troca?</h3>
+
+          <div class="t-field">
+            <label for="tradeModel">Modelo e versão do seu veículo</label>
+            <input type="text" id="tradeModel" placeholder="Ex: Onix LT 1.0, HB20 Comfort, Gol..." />
+          </div>
+
+          <div class="t-row-2">
+            <div class="t-field">
+              <label for="tradeYear">Ano</label>
+              <input type="text" id="tradeYear" placeholder="Ex: 2019" />
+            </div>
+            <div class="t-field">
+              <label for="tradeKm">Quilometragem aprox.</label>
+              <input type="text" id="tradeKm" placeholder="Ex: 78.000 km" />
+            </div>
+          </div>
+
+          <div class="t-field">
+            <label for="tradeTarget">Qual carro da Tidre você gostou?</label>
+            <select id="tradeTarget"></select>
+          </div>
+
+          <a id="tradeSendBtn" class="btn-primary btn-full" href="https://wa.me/5541999925301" target="_blank" rel="noopener noreferrer">
+            <span>Enviar avaliação na troca via WhatsApp →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SEÇÃO 4: RODAPÉ EDITORIAL COM "TIDRE MOTORS" CIANO LÍQUIDO NO SCROLL
+       + LOCALIZAÇÃO REAL + ASSINATURA CONSPIRE
+       ============================================================ -->
+  <footer class="site-footer" id="contato">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <strong>TIDRE MOTORS • Seminovos</strong>
+        <p>Rua Pedro Trevisan, 273 — Colônia Rio Grande, São José dos Pinhais – PR (Região Metropolitana de Curitiba).</p>
+        <p class="footer-hours">Seg a Sex: 08h30 às 18h00 • Sábados: 09h00 às 13h00</p>
+      </div>
+      <div class="footer-col footer-links">
+        <a
+          href="https://wa.me/5541999925301?text=Ol%C3%A1%20Tidre%20Motors!%20Gostaria%20de%20agendar%20uma%20visita%20no%20showroom%20em%20S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais."
+          target="_blank"
+          rel="noopener noreferrer"
+        >Agendar visita no WhatsApp →</a>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Rua+Pedro+Trevisan+273+Sao+Jose+dos+Pinhais+PR"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Abrir no Google Maps ↗</a>
+      </div>
+    </div>
+
+    <!-- Tipografia gigante TIDRE MOTORS com ciano metálico escorrendo no scroll -->
+    <div class="footer-wordmark-stage" id="footerWordmarkStage">
+      <div class="wordmark-svg-wrap" aria-label="TIDRE MOTORS">
+        <svg class="wm-svg wm-base" viewBox="0 0 1200 165" role="img" aria-label="TIDRE MOTORS">
+          <text x="600" y="130" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="112" letter-spacing="-2" fill="#FFFFFF">TIDRE MOTORS</text>
+        </svg>
+        <svg class="wm-svg wm-drip" id="wordmarkDrip" viewBox="0 0 1200 165" aria-hidden="true">
+          <defs>
+            <linearGradient id="cyanLiquid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B8FFF6"/>
+              <stop offset="38%" stop-color="#00DFC8"/>
+              <stop offset="76%" stop-color="#0095A8"/>
+              <stop offset="100%" stop-color="#69FFF0"/>
+            </linearGradient>
+            <clipPath id="tidreTextClip">
+              <text x="600" y="130" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="112" letter-spacing="-2">TIDRE MOTORS</text>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#tidreTextClip)">
+            <path
+              d="M 0,0 L 1200,0 L 1200,82
+                 C 1168,82 1162,116 1142,116 C 1122,116 1118,74 1090,74
+                 C 1062,74 1054,110 1034,110 C 1014,110 1008,78 975,78
+                 C 942,78 934,120 912,120 C 890,120 882,72 845,72
+                 C 808,72 798,108 778,108 C 758,108 752,76 715,76
+                 C 678,76 668,118 646,118 C 624,118 616,74 580,74
+                 C 544,74 534,112 514,112 C 494,112 486,78 448,78
+                 C 410,78 400,120 378,120 C 356,120 348,74 312,74
+                 C 276,74 266,110 246,110 C 226,110 218,76 182,76
+                 C 146,76 138,118 116,118 C 94,118 84,78 45,78
+                 C 20,78 10,92 0,92 Z"
+              fill="url(#cyanLiquid)"
+            />
+          </g>
+        </svg>
+      </div>
+      <p class="wordmark-caption">SEMINOVOS DE PROCEDÊNCIA • SÃO JOSÉ DOS PINHAIS – PR</p>
+    </div>
+
+    <div class="container footer-legal">
+      <span>© Tidre Motors — Showroom Digital Conceito</span>
+      <div class="agency-credit">
+        <span>Criado por <a href="https://brunosguedes.github.io/conspire/" target="_blank" rel="noopener noreferrer" class="agency-brand">Conspire</a></span>
+        <span aria-hidden="true">•</span>
+        <a
+          href="https://wa.me/5522999632040?text=Ol%C3%A1%20Conspire!%20Vi%20o%20site%20conceito%20de%20concession%C3%A1ria%20(Tidre%20Motors)%20e%20quero%20um%20site%20moderno%20assim%20para%20a%20minha%20loja!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="agency-cta"
+        >Quero um site assim →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BARRA FLUTUANTE DO COMPARADOR (QUANDO 1 OU 2 CARROS MARCADOS)
+       ============================================================ -->
+  <div class="compare-dock is-hidden" id="compareDock" role="region" aria-label="Comparador de veículos">
+    <div class="compare-dock-items" id="compareDockItems"></div>
+    <div class="compare-dock-actions">
+      <button type="button" class="btn-primary btn-sm" id="openCompareBtn" disabled>Comparar agora</button>
+      <button type="button" class="btn-ghost-sm" id="clearCompareBtn">Limpar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL GARAGEM DIGITAL + SIMULADOR DE FINANCIAMENTO EM TEMPO REAL
+       ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="carModal" role="dialog" aria-modal="true" aria-labelledby="modalCarTitle">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="closeCarModal" aria-label="Fechar janela">✕</button>
+
+      <div class="modal-grid">
+        <div class="modal-visual">
+          <span class="modal-cat-badge" id="modalCarBadge">SUV</span>
+          <img id="modalCarImg" src="" alt="" />
+          <div class="modal-specs-grid" id="modalSpecsGrid"></div>
+        </div>
+
+        <div class="modal-sim">
+          <h3 id="modalCarTitle">Veículo</h3>
+          <div class="modal-price-big" id="modalCarPrice">R$ 0</div>
+
+          <div class="sim-box">
+            <div class="sim-header">
+              <span>SIMULADOR DE FINANCIAMENTO</span>
+              <strong id="simParcelBig">R$ 0 / mês</strong>
+            </div>
+
+            <div class="sim-control">
+              <div class="sim-row-lbl">
+                <span>Entrada (ou seu usado na troca)</span>
+                <strong id="simDownLabel">R$ 30.000 (20%)</strong>
+              </div>
+              <input type="range" id="simDownRange" min="10" max="70" step="5" value="25" />
+            </div>
+
+            <div class="sim-control">
+              <span class="sim-row-lbl">Prazo desejado</span>
+              <div class="term-pills" id="termPills">
+                <button type="button" class="term-pill" data-term="12">12x</button>
+                <button type="button" class="term-pill" data-term="24">24x</button>
+                <button type="button" class="term-pill" data-term="36">36x</button>
+                <button type="button" class="term-pill is-active" data-term="48">48x</button>
+                <button type="button" class="term-pill" data-term="60">60x</button>
+              </div>
+            </div>
+
+            <p class="sim-disclaimer">
+              *Valor estimado (taxa ref. 1,75% a.m.). Sujeito à análise de crédito bancária.
+            </p>
+          </div>
+
+          <a id="modalWhatsappBtn" class="btn-primary btn-full" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Enviar esta simulação no WhatsApp →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL COMPARADOR LADO A LADO (2 VEÍCULOS)
+       ============================================================ -->
+  <div class="modal-backdrop is-hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-sheet modal-sheet-wide">
+      <button type="button" class="modal-close" id="closeCompareModal" aria-label="Fechar comparador">✕</button>
+      <span class="section-kicker">COMPARADOR LADO A LADO</span>
+      <h3 id="compareTitle" class="compare-heading">Compare os 2 veículos escolhidos</h3>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
