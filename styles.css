@@ -1077,7 +1077,7 @@ input[type="range"] {
   width: 100%;
   max-width: 1080px;
   margin-inline: auto;
-  aspect-ratio: 1200 / 165;
+  aspect-ratio: 1200 / 140;
 }
 
 .wm-svg {
@@ -1502,8 +1502,9 @@ input[type="range"] {
   }
 
   .brand-text small {
-    font-size: 0.48rem;
-    letter-spacing: 0.09em;
+    font-size: 0.44rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 
   .nav-cta {
